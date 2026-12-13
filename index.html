@@ -92,12 +92,14 @@
   .form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#E8EAF0}
   .form label b{font-weight:600}
   .form label span{font-weight:400;color:var(--muted)}
-  #demo{scroll-margin-top:80px}
+  #demo,#demoDone{scroll-margin-top:84px}
   .form input,.form select,.form textarea{font:inherit;font-size:16px;font-weight:400;color:#fff;background:var(--ink);border:1.5px solid var(--ink-3);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
   .form textarea{min-height:96px;resize:vertical}
   .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--magenta-2)}
   .form button{font:inherit;border:0;cursor:pointer;justify-content:center;min-height:52px;font-size:16px}
   .form .note{font-size:13px;color:var(--muted)}
+  .form.done{align-content:start}
+  .steps-ol{padding-left:22px;display:flex;flex-direction:column;gap:8px;color:#E8EAF0}
   .form .err{color:#FF8FB8;font-size:14px;min-height:0}
   .form .err:empty{display:none}
   .form input[aria-invalid=true]{border-color:#FF2E98}
@@ -229,6 +231,18 @@
       <button class="btn full" type="submit">Send request on WhatsApp →</button>
       <p class="note full">WhatsApp opens with your details filled in — just press <b>Send</b>. No WhatsApp? Email <a href="mailto:hello@pressovo.app?subject=Free%20demo%20request" style="color:#fff;text-decoration:underline">hello@pressovo.app</a></p>
     </form>
+    <div class="form done" id="demoDone" hidden>
+      <div class="full" style="font-size:22px;font-weight:800">Thank you! ✅</div>
+      <p class="full" style="color:#C9CFDB">Your request is on its way to us on WhatsApp. You can download Pressovo now:</p>
+      <a class="btn full" id="dlBtn" href="https://drive.google.com/drive/folders/1cnmCDxMnTq2y-UuVOdx8-gyFw4D6LcCk" target="_blank" rel="noopener" style="justify-content:center">⬇ Download Pressovo</a>
+      <p class="full" style="font-size:15px">Download only the file for your computer: <b id="dlFile" style="color:#FF8FB8"></b></p>
+      <ol class="full steps-ol">
+        <li>Install and open Pressovo.</li>
+        <li>Send us the <b>Machine ID</b> it shows — WhatsApp <a href="https://wa.me/923218420443" target="_blank" rel="noopener" style="text-decoration:underline">+92 321 8420443</a>.</li>
+        <li>Paste the licence key we send you and press <b>Activate</b>.</li>
+      </ol>
+      <p class="note full">The same folder has the Urdu &amp; English manuals and tutorial videos.</p>
+    </div>
   </div>
 </section>
 
@@ -279,6 +293,10 @@
     var msg='*Pressovo — free demo request*\n'+
       'Name: '+v('name')+'\nPress / business: '+v('business')+'\nCity: '+v('city')+'\nPhone: '+v('phone')+
       (v('email')?'\nEmail: '+v('email'):'')+'\nComputer: '+v('computer')+(v('message')?'\nMessage: '+v('message'):'');
+    var files={'Mac':'Pressovo-Mac-v1.8.1.zip','Windows 10 / 11':'Pressovo-Windows-x64-v1.8.1.zip','Windows 7 / 8':'Pressovo-Windows-Classic-64bit-v1.8.1.zip'};
+    var c=v('computer');
+    document.getElementById('dlFile').textContent=files[c]||'Mac → Pressovo-Mac · Windows 10/11 → Windows-x64 · Windows 7/8 → Classic-64bit · old 32-bit PC → Classic-32bit';
+    f.hidden=true; var d=document.getElementById('demoDone'); d.hidden=false; d.scrollIntoView({behavior:'smooth',block:'start'});
     var url='https://wa.me/923218420443?text='+encodeURIComponent(msg);
     var w=window.open(url,'_blank','noopener');
     if(!w) location.href=url;
