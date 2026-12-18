@@ -1,0 +1,9 @@
+# Pressovo
+
+> Pressovo is desktop software for printing presses and packaging businesses, made in Lahore, Pakistan. It makes quotations, estimates, job cards and bills, and keeps accounts and stock, in one app. Urdu and English.
+
+- Website: https://pressovo.app/
+- Runs on: Mac, Windows 10/11, Windows 7/8 (64-bit and 32-bit)
+- Current version: 1.8.4
+- Free demo: request on the website, or WhatsApp +92 321 8420443 (messages only)
+- Email: hello@pressovo.app
